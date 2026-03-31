@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunara Florence | InfoPage Imersiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber-glow: #d97706;
+            --nude-bg: #fdf8f1;
+            --nude-dark: #e5d5c0;
+            --glass: rgba(255, 255, 255, 0.2);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--nude-bg);
+            font-family: 'Montserrat', sans-serif;
+            color: #2d2d2d;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .gloss-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            transition: transform 0.4s ease, border 0.4s ease;
+        }
+
+        .gloss-card:hover {
+            border: 1px solid var(--amber-glow);
+            transform: translateY(-5px);
+        }
+
+        .text-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        .text-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .amber-text {
+            background: linear-gradient(45deg, #b45309, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--amber-glow);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Loading Screen Styles */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--nude-bg);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .loader-ring {
+            width: 120px;
+            height: 120px;
+            border: 1px solid var(--nude-dark);
+            border-top: 1px solid var(--amber-glow);
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--nude-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--amber-glow); }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="mt-8 text-xs tracking-[0.5em] font-light animate-pulse">LUNARA FLORENCE</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <!-- Navegação -->
+    <nav class="fixed top-0 w-full p-8 flex justify-between items-center z-50 mix-blend-difference">
+        <div class="text-lg tracking-[0.4em] font-light text-white">LUNARA FLORENCE</div>
+        <div class="hidden md:flex gap-12 text-[0.65rem] uppercase tracking-widest text-white">
+            <a href="#biografia" class="hover:text-amber-500 transition-colors">A Arquiteta</a>
+            <a href="#servicos" class="hover:text-amber-500 transition-colors">Ecossistema</a>
+            <a href="#filosofia" class="hover:text-amber-500 transition-colors">Filosofia</a>
+            <a href="#protocolo" class="hover:text-amber-500 transition-colors">Protocolo</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex flex-col justify-center items-center text-center px-6 z-10">
+        <div class="text-reveal" id="hero-title">
+            <span class="section-tag">Premium para Todos</span>
+            <h1 class="text-6xl md:text-9xl font-light mb-4 italic leading-tight">
+                Arquitetura do <br> <span class="amber-text">Intelecto Digital</span>
+            </h1>
+            <p class="max-w-2xl mx-auto font-light text-lg opacity-70 leading-relaxed">
+                Transformamos propriedade intelectual em autoridades digitais inquestionáveis através de IA generativa e engenharia de software de elite.
+            </p>
+        </div>
+        <div class="absolute bottom-12 animate-bounce opacity-30">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+        </div>
+    </section>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pb-32">
+        
+        <!-- Biografia Estratégica -->
+        <section id="biografia" class="py-24 grid md:grid-cols-2 gap-16 items-center">
+            <div class="text-reveal">
+                <span class="section-tag">Quem é Lunara Florence</span>
+                <h2 class="text-5xl mb-8 italic">A Arquiteta do <br>Ecossistema Digital</h2>
+                <p class="text-lg font-light leading-relaxed mb-6 opacity-80">
+                    Lunara Florence é uma estrategista digital e designer de experiências que funde a precisão técnica da programação com a fluidez da criatividade pura. Ela não constrói apenas sites; ela edifica autoridades.
+                </p>
+                <div class="space-y-4 border-l border-amber-600/30 pl-6 italic font-light opacity-90">
+                    <p>"O cliente não paga por horas, mas pela solução criativa e pela engenharia que torna o projeto rentável."</p>
+                    <p>"O foco está no que está 'sob o capô': a interatividade que retém e a estrutura que o Google privilegia."</p>
+                </div>
+            </div>
+            <div class="gloss-card p-12 text-reveal flex flex-col justify-center aspect-square">
+                <h3 class="text-3xl mb-4 amber-text">Visão Sistémica</h3>
+                <p class="font-light opacity-80 mb-6">Eliminamos o amadorismo digital. Atuamos onde o design de interface (UI) intuitivo encontra o marketing de alta performance.</p>
+                <ul class="space-y-3 text-sm font-light">
+                    <li class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Programação Avançada para Conversão
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Consultoria de Diferenciação
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Transparência Radical de Custos
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Serviços / Ferramentas -->
+        <section id="servicos" class="py-24">
+            <div class="text-center mb-16 text-reveal">
+                <span class="section-tag">Soluções 100% Digitais</span>
+                <h2 class="text-5xl italic">Ferramentas de Impacto</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="gloss-card p-10 text-reveal">
+                    <div class="mb-6 opacity-50 italic text-sm">Estruturas</div>
+                    <h3 class="text-2xl mb-4">Web Design de Raiz</h3>
+                    <p class="text-sm font-light leading-relaxed opacity-70">Sites criados do zero, loading pages de alto impacto e revistas digitais imersivas. Sem templates, apenas narrativa pura.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="gloss-card p-10 text-reveal">
+                    <div class="mb-6 opacity-50 italic text-sm">Inteligência Artificial</div>
+                    <h3 class="text-2xl mb-4">Estúdio de IA</h3>
+                    <p class="text-sm font-light leading-relaxed opacity-70">Criação de avatares personalizados, imagens profissionais com identidade própria e vídeos institucionais ou publicitários.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="gloss-card p-10 text-reveal">
+                    <div class="mb-6 opacity-50 italic text-sm">Editorial</div>
+                    <h3 class="text-2xl mb-4">Autoridade Global</h3>
+                    <p class="text-sm font-light leading-relaxed opacity-70">Criação, tradução e distribuição de eBooks nas principais livrarias digitais do mercado europeu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filosofia de Preços -->
+        <section id="filosofia" class="py-24 bg-white/5 rounded-[40px] px-12 text-reveal">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="section-tag">Valor Intelectual</span>
+                    <h2 class="text-5xl mb-8 italic">Por que não existem tabelas fixas?</h2>
+                    <p class="font-light leading-relaxed opacity-80 mb-6">
+                        Cada projeto é uma digital única; cobrar o mesmo por visões diferentes seria desvalorizar a singularidade da sua marca.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="text-amber-600 text-xl font-light">01.</div>
+                            <div>
+                                <h4 class="font-medium text-sm uppercase tracking-wider mb-1">Singularidade</h4>
+                                <p class="text-xs opacity-60">Ajustamos a profundidade conforme a maturidade do negócio.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-amber-600 text-xl font-light">02.</div>
+                            <div>
+                                <h4 class="font-medium text-sm uppercase tracking-wider mb-1">Engenharia de SEO</h4>
+                                <p class="text-xs opacity-60">Arquitetura de dados desenhada para escala local ou global.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-l border-amber-600/20 pl-12 space-y-8">
+                    <h3 class="text-3xl italic">A Justeza Financeira</h3>
+                    <p class="text-sm font-light opacity-70">
+                        Diferenciamos o <strong>Investimento Intelectual</strong> (estratégia e programação) dos <strong>Custos Operacionais</strong> (domínio, alojamento e anúncios). Você tem clareza total sobre o que é criação e o que é manutenção.
+                    </p>
+                    <div class="inline-block px-6 py-4 border border-amber-600/30 rounded-full text-xs uppercase tracking-widest amber-text font-medium">
+                        Premium para Todos
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Protocolo de Validação -->
+        <section id="protocolo" class="py-24 text-center">
+            <div class="text-reveal mb-16">
+                <span class="section-tag">O Método Lunara</span>
+                <h2 class="text-5xl italic">Segurança & Compromisso</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-reveal">
+                    <div class="text-6xl font-light amber-text mb-4">24h</div>
+                    <h4 class="text-sm uppercase tracking-widest mb-4">Validação Livre</h4>
+                    <p class="text-xs font-light opacity-60 px-8">O cliente valida a demonstração em tempo real antes do investimento final.</p>
+                </div>
+                <div class="text-reveal">
+                    <div class="text-6xl font-light amber-text mb-4">10%</div>
+                    <h4 class="text-sm uppercase tracking-widest mb-4">Prorrogação</h4>
+                    <p class="text-xs font-light opacity-60 px-8">Taxa de reserva de tempo, 100% reembolsável (em crédito) ao avançar com o projeto.</p>
+                </div>
+                <div class="text-reveal">
+                    <div class="text-6xl font-light amber-text mb-4">∞</div>
+                    <h4 class="text-sm uppercase tracking-widest mb-4">Foco Digital</h4>
+                    <p class="text-xs font-light opacity-60 px-8">Ambiente exclusivo online. Estruturação de feed e redes sob consulta específica.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="relative z-10 py-16 text-center border-t border-amber-600/10">
+        <div class="text-xs tracking-[0.5em] opacity-40">LUNARA FLORENCE | ATELIÊ DIGITAL DE ELITE</div>
+        <div class="mt-4 text-[0.6rem] uppercase tracking-widest opacity-30">© 2024 Todos os Direitos Reservados</div>
+    </footer>
+
+    <script>
+        // THREE.JS - Background Cristalino Âmbar
+        let scene, camera, renderer, crystal;
+
+        function initThree() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            // Geometria de Luxo
+            const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 100, 16);
+            const material = new THREE.MeshPhysicalMaterial({
+                color: 0xd97706,
+                metalness: 0.2,
+                roughness: 0.1,
+                transmission: 0.6,
+                thickness: 1,
+                transparent: true,
+                opacity: 0.3,
+                wireframe: true
+            });
+            
+            crystal = new THREE.Mesh(geometry, material);
+            scene.add(crystal);
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+
+            const pointLight = new THREE.PointLight(0xd97706, 2);
+            pointLight.position.set(10, 10, 10);
+            scene.add(pointLight);
+
+            camera.position.z = 5;
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            crystal.rotation.x += 0.001;
+            crystal.rotation.y += 0.0015;
+            renderer.render(scene, camera);
+        }
+
+        // Scroll Reveal
+        function handleScroll() {
+            const reveals = document.querySelectorAll('.text-reveal');
+            reveals.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Interaction
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Parallax Mouse
+        document.addEventListener('mousemove', (e) => {
+            if (crystal) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 0.5;
+                const y = (e.clientY / window.innerHeight - 0.5) * 0.5;
+                crystal.position.x = x;
+                crystal.position.y = -y;
+            }
+        });
+
+        window.onload = () => {
+            initThree();
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    handleScroll();
+                }, 1000);
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
+
